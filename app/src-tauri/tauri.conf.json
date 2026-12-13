@@ -1,15 +1,16 @@
+
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "ViralCut2",
+  "productName": "AI Clip Studio",
   "version": "1.0.5",
-  "identifier": "app.viralcut2",
+  "identifier": "app.aiclipstudio",
   "build": {
     "frontendDist": "../web/dist"
   },
   "app": {
     "windows": [
       {
-        "title": "ViralCut2",
+        "title": "AI Clip Studio",
         "width": 1440,
         "height": 900,
         "minWidth": 1100,
@@ -23,9 +24,7 @@
       "csp": null,
       "assetProtocol": {
         "enable": true,
-        "scope": [
-          "**"
-        ]
+        "scope": ["**"]
       }
     },
     "withGlobalTauri": true
