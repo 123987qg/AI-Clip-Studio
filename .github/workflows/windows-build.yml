@@ -45,6 +45,17 @@ jobs:
         with:
           workspaces: app/src-tauri -> target
 
+      - name: Ensure unzip for Vulkan SDK (Windows)
+        shell: pwsh
+        run: |
+          if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) {
+            choco install unzip -y --no-progress
+            $realUnzip = Get-ChildItem "C:\ProgramData\chocolatey\lib\unzip" -Recurse -Filter "unzip.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($realUnzip) {
+              Copy-Item $realUnzip.FullName "C:\Program Files\Git\usr\bin\unzip.exe" -Force -ErrorAction SilentlyContinue
+            }
+            "C:\ProgramData\chocolatey\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          }
       - name: Install Vulkan SDK
         uses: humbletim/setup-vulkan-sdk@v1.2.1
         with:
@@ -159,3 +170,4 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
+
